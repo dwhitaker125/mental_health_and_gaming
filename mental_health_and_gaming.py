@@ -1,8 +1,12 @@
+import sqlite3
 import pandas as pd
 
-# Read a CSV file into a DataFrame
-csv_path = "c:\\Users\\dwhit\\Downloads\\Gamers and Mental Health - Gamers and Mental Health.csv"
-df = pd.read_csv(csv_path)
+conn = sqlite3.connect('mental_health_and_gaming.db')
 
-# Show the first few rows
-print(df.head())
+df = pd.read_csv('Gamers and Mental Health - Gamers and Mental Health.csv')
+
+
+df.to_sql('Gaming', conn, index=False)
+
+conn.close()
+print("Clean dataset ready for SQL analysis")
